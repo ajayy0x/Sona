@@ -18,6 +18,11 @@ export function FileUpload({ onChange, id = "license-upload" }: { onChange: (u: 
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  useEffect(() => {
+    onChangeRef.current(file);
+  }, [file]);
 
   const pick = (f: File | undefined) => {
     if (!f) return;
@@ -25,20 +30,17 @@ export function FileUpload({ onChange, id = "license-upload" }: { onChange: (u: 
     if (err) {
       setError(err);
       setFile(null);
-      onChange(null);
       return;
     }
     setError(null);
     const st: UploadState = { name: f.name, size: f.size, progress: 0, done: false };
     setFile(st);
-    onChange(st);
     if (timer.current) clearInterval(timer.current);
     timer.current = setInterval(() => {
       setFile((p) => {
         if (!p) return p;
         const progress = Math.min(100, p.progress + 8 + Math.random() * 14);
         const next = { ...p, progress, done: progress >= 100 };
-        onChange(next);
         if (next.done && timer.current) clearInterval(timer.current);
         return next;
       });
@@ -68,7 +70,7 @@ export function FileUpload({ onChange, id = "license-upload" }: { onChange: (u: 
               <p className="truncate text-sm font-medium">{file.name}</p>
               <p className="text-caption">{(file.size / 1024 / 1024).toFixed(2)} MB · {file.done ? "Uploaded · encrypted (S3 SSE-S3)" : `Uploading ${Math.round(file.progress)}%`}</p>
             </div>
-            <button type="button" aria-label="Remove file" className="rounded p-1 hover:bg-muted" onClick={() => { setFile(null); onChange(null); }}>
+            <button type="button" aria-label="Remove file" className="rounded p-1 hover:bg-muted" onClick={() => setFile(null)}>
               <X className="size-4" />
             </button>
           </div>
