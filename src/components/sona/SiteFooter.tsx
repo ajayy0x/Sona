@@ -24,15 +24,15 @@ export function SiteFooter() {
           <Link to="/" hash="faq" className={linkCls}>FAQ</Link>
           <button className={`${linkCls} text-left`} onClick={() => toast.success("Support request opened", { description: "Ticket SUP-2041 — we reply within 24 hours." })}>Contact Support</button>
           <button className={`${linkCls} text-left`} onClick={() => toast.success("Bug report sent", { description: "Thanks — our engineers have been notified." })}>Report a Bug</button>
-          <Link to="/status" className={linkCls}>Help and Support</Link>
+          <Link to="/" hash="faq" className={linkCls}>Help and Support</Link>
         </FooterCol>
         <FooterCol title="Legal">
-          <Link to="/legal" hash="terms" className={linkCls}>Terms</Link>
-          <Link to="/legal" hash="privacy" className={linkCls}>Privacy Policy</Link>
+          <Link to="/" hash="safety" className={linkCls}>Terms</Link>
+          <Link to="/" hash="safety" className={linkCls}>Privacy Policy</Link>
           <Link to="/" hash="about" className={linkCls}>About SONA</Link>
         </FooterCol>
         <FooterCol title="Crisis">
-          <Link to="/crisis" className={linkCls}>Crisis Resources</Link>
+          <Link to="/" hash="safety" className={linkCls}>Crisis Resources</Link>
           <button className={`${linkCls} text-left`} onClick={openCrisis}>Emergency Help</button>
         </FooterCol>
       </div>

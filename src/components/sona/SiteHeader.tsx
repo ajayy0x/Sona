@@ -65,7 +65,7 @@ export function SiteHeader() {
             <A11yMenu />
             {user ? (
               <>
-                <Button variant="outline" size="sm" className="hidden sm:inline-flex" onClick={() => navigate({ to: user.role === "therapist" ? "/" : "/dashboard", hash: user.role === "therapist" ? "therapists" : undefined })}>
+                <Button variant="outline" size="sm" className="hidden sm:inline-flex" onClick={() => navigate({ to: "/", hash: user.role === "therapist" ? "therapists" : "students" })}>
                   <LayoutDashboard /> {user.alias}
                 </Button>
                 <Button variant="ghost" size="icon" aria-label="Log out" onClick={() => setConfirmLogout(true)}>
@@ -100,10 +100,10 @@ export function SiteHeader() {
                       {n.label}
                     </Link>
                   ))}
-                  <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-medium hover:bg-brand-soft">
+                  <Link to="/" hash="students" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-medium hover:bg-brand-soft">
                     Student dashboard
                   </Link>
-                  <Link to="/admin" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-medium hover:bg-brand-soft">
+                  <Link to="/" hash="therapists" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 font-medium hover:bg-brand-soft">
                     <ShieldCheck className="mr-2 inline size-4" />
                     Admin preview
                   </Link>

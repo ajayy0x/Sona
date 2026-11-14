@@ -40,7 +40,7 @@ export function CrisisDialog() {
         </DialogHeader>
         <CrisisLineList />
         <p className="text-caption">
-          This directory is cached on your device so it works offline. <Link to="/crisis" onClick={closeCrisis} className="font-medium text-brand-dark underline">Open full crisis directory</Link>
+          This directory is cached on your device so it works offline. <Link to="/" hash="safety" onClick={closeCrisis} className="font-medium text-brand-dark underline">Open full crisis directory</Link>
         </p>
       </DialogContent>
     </Dialog>
