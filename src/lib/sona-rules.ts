@@ -47,7 +47,7 @@ export function detectCrisis(text: string): boolean {
 export function isStudentEmail(email: string): boolean {
   const e = email.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return false;
-  const domain = e.split("@")[1];
+  const domain = e.split("@")[1] ?? "";
   return /\.edu$/.test(domain) || /\.ac\.[a-z]{2,}$/.test(domain);
 }
 
