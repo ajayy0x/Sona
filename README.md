@@ -1,4 +1,4 @@
-# Screenshot Match
+# Sona
 
 Implement exactly the screenshot and nothing else
 
